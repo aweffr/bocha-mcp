@@ -35,7 +35,7 @@ jobs:
         tags: |
           type=ref,event=branch
           type=ref,event=pr
-          type=sha,prefix={{branch}}-
+          type=raw,prefix={{branch}}-,value={{date 'YYYY-MM-DD-HH-mm'}}-{{sha}}
           type=raw,value=latest,enable={{is_default_branch}}
 
     - name: Build and push Docker image
